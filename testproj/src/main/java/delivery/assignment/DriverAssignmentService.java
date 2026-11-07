@@ -7,9 +7,7 @@ import java.util.Optional;
 import delivery.driver.Driver;
 import delivery.notification.NotificationService;
 
-/**
- * Executes driver assignment and marks the selected driver busy.
- */
+
 public class DriverAssignmentService {
     private DriverAssignmentStrategy strategy;
     private final NotificationService notificationService;
@@ -29,14 +27,7 @@ public class DriverAssignmentService {
         return assignDriver(null, drivers, request);
     }
 
-    /**
-     * Assigns a driver and optionally publishes a driver-assigned event.
-     *
-     * @param orderId order identifier; may be null when notifications are not used
-     * @param drivers candidate drivers
-     * @param request pickup, route distance, and order weight
-     * @return selected driver, or Optional.empty() when no candidate is eligible
-     */
+    
     public Optional<Driver> assignDriver(String orderId, List<Driver> drivers,
                                          AssignmentRequest request) {
         if (drivers == null || request == null) {

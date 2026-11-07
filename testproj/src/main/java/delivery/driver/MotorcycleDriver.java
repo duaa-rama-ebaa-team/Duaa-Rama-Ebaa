@@ -2,10 +2,7 @@
 
 package delivery.driver;
 
-/**
- * Represents a motorcycle delivery driver.
- * Suitable for medium-distance deliveries.
- */
+
 public class MotorcycleDriver extends Driver {
 
     private static final double MAX_DISTANCE_KM = 20.0;

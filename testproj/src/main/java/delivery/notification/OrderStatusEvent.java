@@ -3,9 +3,7 @@ package delivery.notification;
 
 import java.time.LocalDateTime;
 
-/**
- * Immutable event describing a status change or driver assignment.
- */
+
 public final class OrderStatusEvent {
     private final String orderId;
     private final NotificationEventType eventType;

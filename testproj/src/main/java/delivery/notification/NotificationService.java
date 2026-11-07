@@ -6,9 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Publishes order events only to observers registered for that order.
- */
+
 public class NotificationService {
     private final Map<String, List<NotificationObserver>> observersByOrder =
             new HashMap<String, List<NotificationObserver>>();
@@ -53,7 +51,7 @@ public class NotificationService {
         if (observers == null) {
             return;
         }
-        // Copy to avoid modification problems if an observer is removed during notification.
+       
         List<NotificationObserver> snapshot =
                 new ArrayList<NotificationObserver>(observers);
         for (NotificationObserver observer : snapshot) {

@@ -5,10 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import delivery.driver.Driver;
 
-/**
- * Selects the eligible driver with the lowest estimated total route time.
- * The estimate uses configured average speeds and does not model traffic.
- */
+
 public class FastestDriverStrategy implements DriverAssignmentStrategy {
     private final DriverDistanceCalculator distanceCalculator;
 

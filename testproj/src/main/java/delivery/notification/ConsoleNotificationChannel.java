@@ -1,9 +1,7 @@
     
 package delivery.notification;
 
-/**
- * Development channel that prints notifications to the console.
- */
+
 public class ConsoleNotificationChannel implements NotificationChannel {
     @Override
     public void sendNotification(String recipient, String subject, String message) {

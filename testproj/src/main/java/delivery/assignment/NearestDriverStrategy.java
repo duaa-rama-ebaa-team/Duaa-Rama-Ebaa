@@ -5,9 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import delivery.driver.Driver;
 
-/**
- * Selects the eligible driver with the shortest distance to the restaurant.
- */
+
 public class NearestDriverStrategy implements DriverAssignmentStrategy {
     private final DriverDistanceCalculator distanceCalculator;
 

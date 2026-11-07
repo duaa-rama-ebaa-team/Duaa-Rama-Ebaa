@@ -13,14 +13,7 @@ public abstract class Driver {
     private double currentLatitude;
     private double currentLongitude;
 
-    /**
-     * Creates a new delivery driver.
-     *
-     * @param driverId unique driver identifier
-     * @param name driver's name
-     * @param latitude initial latitude
-     * @param longitude initial longitude
-     */
+    
     public Driver(String driverId, String name,
                   double latitude, double longitude) {
 
@@ -56,19 +49,12 @@ public abstract class Driver {
         double distanceKm, double orderWeightKg
     );
 
-    /**
-     * Estimates delivery time.
-     *
-     * @param distanceKm delivery distance
-     * @return estimated time in minutes
-     */
+    
     public abstract double estimateDeliveryTime(
         double distanceKm
     );
 
-    /**
-     * Marks the driver as busy.
-     */
+    
     public void assignToDelivery() {
 
         if (!available) {
@@ -80,19 +66,12 @@ public abstract class Driver {
         available = false;
     }
 
-    /**
-     * Marks the driver as available.
-     */
+    
     public void completeDelivery() {
         available = true;
     }
 
-    /**
-     * Updates driver's geographical location.
-     *
-     * @param latitude new latitude
-     * @param longitude new longitude
-     */
+    
     public void updateLocation(
             double latitude, double longitude) {
 

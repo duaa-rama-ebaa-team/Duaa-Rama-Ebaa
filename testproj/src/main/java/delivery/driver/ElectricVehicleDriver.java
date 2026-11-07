@@ -2,11 +2,7 @@
 
 package delivery.driver;
 
-/**
- * Represents an electric vehicle delivery driver.
- * Delivery eligibility depends on battery, distance,
- * availability, and order weight.
- */
+
 public class ElectricVehicleDriver extends Driver {
 
     private static final double MAX_DISTANCE_KM = 40.0;
@@ -78,11 +74,7 @@ public class ElectricVehicleDriver extends Driver {
         return (distanceKm / SPEED_KMH) * 60.0;
     }
 
-    /**
-     * Recharges the vehicle battery.
-     *
-     * @param percentage battery percentage to add
-     */
+    
     public void rechargeBattery(double percentage) {
 
         if (!Double.isFinite(percentage) || percentage <= 0) {

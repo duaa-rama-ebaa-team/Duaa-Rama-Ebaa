@@ -1,9 +1,6 @@
 
 package delivery.notification;
 
-/**
- * Shared notification formatting and delivery behavior for order observers.
- */
 abstract class AbstractOrderObserver implements NotificationObserver {
     private final String recipient;
     private final NotificationChannel channel;

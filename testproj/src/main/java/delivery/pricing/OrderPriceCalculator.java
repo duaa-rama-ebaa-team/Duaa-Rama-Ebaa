@@ -2,9 +2,7 @@ package delivery.pricing;
 
 import delivery.cost.DeliveryCostService;
 
-/**
- * Combines food subtotal, delivery fee, and the selected pricing strategy.
- */
+
 public class OrderPriceCalculator {
     private final DeliveryCostService deliveryCostService;
     private final DynamicPricingService pricingService;

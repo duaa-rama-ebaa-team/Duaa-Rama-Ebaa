@@ -4,9 +4,7 @@ package delivery.assignment;
 
 
 
-/**
- * Immutable data required to assign a driver to an order.
- */
+
 public class AssignmentRequest {
     private final double pickupLatitude;
     private final double pickupLongitude;

@@ -9,10 +9,7 @@ import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
 
-/**
- * Sends real email through Gmail SMTP using an App Password.
- * Credentials must be supplied through environment variables, never source code.
- */
+
 public class SmtpEmailNotificationChannel implements NotificationChannel {
     private final String username;
     private final String password;

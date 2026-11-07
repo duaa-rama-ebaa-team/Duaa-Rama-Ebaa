@@ -1,8 +1,6 @@
 package delivery.pricing;
 
-/**
- * Applies a percentage discount to the supplied amount.
- */
+
 public class PromotionalPricingStrategy extends NormalPricingStrategy {
     private final double discountPercentage;
 

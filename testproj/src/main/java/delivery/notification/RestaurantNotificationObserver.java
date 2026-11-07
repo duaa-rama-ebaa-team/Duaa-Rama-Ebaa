@@ -1,9 +1,7 @@
 
 package delivery.notification;
 
-/**
- * Notifies a restaurant about order lifecycle changes relevant to preparation.
- */
+
 public class RestaurantNotificationObserver extends AbstractOrderObserver {
     public RestaurantNotificationObserver(String recipient, NotificationChannel channel) {
         super(recipient, channel);

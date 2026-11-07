@@ -2,10 +2,7 @@
 
 package delivery.driver;
 
-/**
- * Represents a car delivery driver.
- * Suitable for long distances and heavier orders.
- */
+
 public class CarDriver extends Driver {
 
     private static final double MAX_DISTANCE_KM = 50.0;
