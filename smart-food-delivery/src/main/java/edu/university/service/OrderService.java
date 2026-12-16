@@ -1,4 +1,6 @@
+
 package edu.university.service;
+
 import edu.university.domain.*;
 import edu.university.persistence.OrderRepository;
 
@@ -9,31 +11,72 @@ public class OrderService {
     private final OrderRepository orderRepository;
 
     public OrderService(OrderRepository orderRepository) {
+        if (orderRepository == null) {
+            throw new IllegalArgumentException("Repository cannot be null");
+        }
+
         this.orderRepository = orderRepository;
     }
 
     public double calculateTotal(List<OrderItem> items) {
-        double sum = 0;
-        for (int i = 0; i < items.size(); i++) {
-            sum += items.get(i).getTotal();
-        }
-        return sum;
-    }
 
-    public Order PlaceOrder(int id, List<OrderItem> items)
-    {
-        if(items==null|| items.isEmpty()) {
-            throw new  IllegalArgumentException ("invalid because the order is empty please fill it ");
+        if (items == null) {
+            throw new IllegalArgumentException("Items cannot be null");
         }
 
-for(int i=0;i<=items.size()-1;i++){
-    if(items.get(i).getQuantity()<=0){
-        throw new  IllegalArgumentException ("the quantity is not real ");}
-if(!items.get(i).getMenuItem().getIsAvailable()){
-throw new IllegalArgumentException ("this a type is not  avaliable");}}
-    Order O1 = new Order(id, Status.Pending, items);
-        orderRepository.add(O1);
+        double total = 0;
 
-        return O1;
+        for (OrderItem item : items) {
+
+            if (item == null || item.getMenuItem() == null) {
+                throw new IllegalArgumentException("Invalid order item");
+            }
+
+            if (item.getQuantity() <= 0) {
+                throw new IllegalArgumentException("Invalid quantity");
+            }
+
+            total += item.getTotal();
+        }
+
+        return total;
     }
+
+    public Order PlaceOrder(int id, List<OrderItem> items) {
+
+        if (items == null || items.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Order cannot be empty"
+            );
+        }
+
+        for (OrderItem item : items) {
+
+            if (item == null || item.getMenuItem() == null) {
+                throw new IllegalArgumentException(
+                        "Invalid order item"
+                );
+            }
+
+            if (item.getQuantity() <= 0) {
+                throw new IllegalArgumentException(
+                        "Quantity must be greater than zero"
+                );
+            }
+
+            if (!item.getMenuItem().getIsAvailable()) {
+                throw new IllegalArgumentException(
+                        "Menu item is not available"
+                );
+            }
+        }
+
+        Order order = new Order(id, Status.Pending, items);
+
+        orderRepository.add(order);
+
+        return order;
+    }
+
+
 }
