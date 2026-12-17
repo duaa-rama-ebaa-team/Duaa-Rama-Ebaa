@@ -1,9 +1,10 @@
 
-package delivery.assignment;
+
+package edu.university.assignment;
 
 import java.util.List;
 import java.util.Optional;
-import delivery.driver.Driver;
+import edu.university.driver.Driver;
 
 
 public class FastestDriverStrategy implements DriverAssignmentStrategy {
