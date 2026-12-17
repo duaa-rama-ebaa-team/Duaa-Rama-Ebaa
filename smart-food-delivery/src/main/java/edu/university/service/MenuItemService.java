@@ -1,35 +1,32 @@
+
 package edu.university.service;
-import edu.university.persistence.InMemoryMenuItemRepository;
+
 import edu.university.domain.MenuItem;
+import edu.university.persistence.MenuItemRepository;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class MenuItemService {
-    private final InMemoryMenuItemRepository findByMenu;
 
-    public MenuItemService(InMemoryMenuItemRepository findByMenu) {
+    private final MenuItemRepository findByMenu;
+
+    public MenuItemService(MenuItemRepository findByMenu) {
         this.findByMenu = findByMenu;
-
     }
 
-    public List<MenuItem> fMenu( boolean isAvailable ,double price) {
-            List<MenuItem> List3 = new ArrayList<MenuItem>();
-            List<MenuItem> fMenu = findByMenu.FindMenu();
-            {
-                for (int i = 0; i < fMenu.size(); i++) {
-                    if (fMenu.get(i).getIsAvailable() == isAvailable) {
-                        List3.add(fMenu.get(i));
-                        System.out.println(fMenu.get(i).getPrice());
+    public List<MenuItem> fMenu(boolean isAvailable, double price) {
 
-                    }
-                }
+        List<MenuItem> result = new ArrayList<>();
+        List<MenuItem> menu = findByMenu.FindMenu();
 
-                return List3;
+        for (int i = 0; i < menu.size(); i++) {
+            if (menu.get(i).getIsAvailable() == isAvailable
+                    && menu.get(i).getPrice() <= price) {
+                result.add(menu.get(i));
+            }
+        }
 
+        return result;
     }
-    }}
-
-
-
-
+}

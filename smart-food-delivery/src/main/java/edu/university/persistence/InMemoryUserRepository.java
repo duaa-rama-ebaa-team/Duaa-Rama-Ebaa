@@ -17,5 +17,8 @@ public class InMemoryUserRepository implements UserRepository {
     public InMemoryUserRepository() {
         User user1 = new User(129, "yasmen", "01589Eb@u", Customer);
         users.put(user1.getUsername(), user1);
+
+        User manager = new User(130, "manager", "manager123", Manager);
+        users.put(manager.getUsername(), manager);
     }
 }

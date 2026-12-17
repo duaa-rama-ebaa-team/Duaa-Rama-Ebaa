@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MenuItemService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">smart-food-delivery</a> &gt; <a href="index.source.html" class="el_package">edu.university.service</a> &gt; <span class="el_source">MenuItemService.java</span></div><h1>MenuItemService.java</h1><pre class="source lang-java linenums">
+package edu.university.service;
+
+import edu.university.domain.MenuItem;
+import edu.university.persistence.MenuItemRepository;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class MenuItemService {
+
+    private final MenuItemRepository findByMenu;
+
+<span class="fc" id="L14">    public MenuItemService(MenuItemRepository findByMenu) {</span>
+<span class="fc" id="L15">        this.findByMenu = findByMenu;</span>
+<span class="fc" id="L16">    }</span>
+
+    public List&lt;MenuItem&gt; fMenu(boolean isAvailable, double price) {
+
+<span class="fc" id="L20">        List&lt;MenuItem&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L21">        List&lt;MenuItem&gt; menu = findByMenu.FindMenu();</span>
+
+<span class="fc bfc" id="L23" title="All 2 branches covered.">        for (int i = 0; i &lt; menu.size(); i++) {</span>
+<span class="fc bfc" id="L24" title="All 2 branches covered.">            if (menu.get(i).getIsAvailable() == isAvailable</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">                    &amp;&amp; menu.get(i).getPrice() &lt;= price) {</span>
+<span class="fc" id="L26">                result.add(menu.get(i));</span>
+            }
+        }
+
+<span class="fc" id="L30">        return result;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
