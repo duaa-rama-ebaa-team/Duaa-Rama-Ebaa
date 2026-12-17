@@ -1,4 +1,4 @@
-package delivery.cost;
+package edu.university.cost;
 
 
 public interface DeliveryCostStrategy {
