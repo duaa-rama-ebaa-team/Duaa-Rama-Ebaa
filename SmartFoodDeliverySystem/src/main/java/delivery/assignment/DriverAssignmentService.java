@@ -1,12 +1,11 @@
 
-package delivery.assignment;
-
+package edu.university.assignment;
 
 import java.util.List;
 import java.util.Optional;
-import delivery.driver.Driver;
-import delivery.notification.NotificationService;
-
+import edu.university.domain.Order;
+import edu.university.driver.Driver;
+import edu.university.notification.NotificationService;
 
 public class DriverAssignmentService {
     private DriverAssignmentStrategy strategy;
@@ -24,10 +23,9 @@ public class DriverAssignmentService {
 
     public Optional<Driver> assignDriver(List<Driver> drivers,
                                          AssignmentRequest request) {
-        return assignDriver(null, drivers, request);
+        return assignDriver((String) null, drivers, request);
     }
 
-    
     public Optional<Driver> assignDriver(String orderId, List<Driver> drivers,
                                          AssignmentRequest request) {
         if (drivers == null || request == null) {
@@ -45,6 +43,18 @@ public class DriverAssignmentService {
         if (notificationService != null && orderId != null && !orderId.trim().isEmpty()) {
             notificationService.publishDriverAssigned(orderId, driver.getName());
         }
+        return selected;
+    }
+
+    public Optional<Driver> assignDriver(Order order, List<Driver> drivers,
+                                         AssignmentRequest request) {
+        if (order == null) {
+            throw new IllegalArgumentException("Order is required.");
+        }
+
+        Optional<Driver> selected = assignDriver(
+                String.valueOf(order.getIdOrder()), drivers, request);
+        selected.ifPresent(driver -> order.setAssignedDriver(driver.getName()));
         return selected;
     }
 
