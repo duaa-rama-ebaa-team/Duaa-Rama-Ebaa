@@ -1,6 +1,6 @@
 
 
-package delivery.driver;
+package edu.university.driver;
 
 
 public class BicycleDriver extends Driver {
