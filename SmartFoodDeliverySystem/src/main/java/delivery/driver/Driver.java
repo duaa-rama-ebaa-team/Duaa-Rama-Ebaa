@@ -1,6 +1,6 @@
 
 
-package delivery.driver;
+package edu.university.driver;
 
 
 public abstract class Driver {
