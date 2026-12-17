@@ -1,5 +1,4 @@
-
-package delivery.assignment;
+package edu.university.assignment;
 
 
 
@@ -34,3 +33,9 @@ public class AssignmentRequest {
     public double getDeliveryDistanceKm() { return deliveryDistanceKm; }
     public double getOrderWeightKg() { return orderWeightKg; }
 }
+
+
+
+
+
+
