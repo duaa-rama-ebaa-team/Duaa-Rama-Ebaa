@@ -1,6 +1,4 @@
-
-
-package delivery.driver;
+package edu.university.driver;
 
 
 public class ElectricVehicleDriver extends Driver {
