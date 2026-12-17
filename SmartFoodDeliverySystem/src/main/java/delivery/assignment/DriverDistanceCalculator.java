@@ -1,7 +1,7 @@
 
-package delivery.assignment;
+package edu.university.assignment;
 
-import delivery.driver.Driver;
+import edu.university.driver.Driver;
 
 
 public class DriverDistanceCalculator {
