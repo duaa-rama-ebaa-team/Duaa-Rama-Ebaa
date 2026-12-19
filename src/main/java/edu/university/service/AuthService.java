@@ -26,8 +26,11 @@ public class AuthService {
 
         Optional<User> user = userRepository.findByUsername(username);
 
-        if (!user.isPresent() ||
-                !user.get().getPassword().equals(password)) {
+        if (!user.isPresent()) {
+            return Optional.of("Invalid username or password");
+        }
+
+        if (!user.get().getPassword().equals(password)) {
             return Optional.of("Invalid username or password");
         }
 

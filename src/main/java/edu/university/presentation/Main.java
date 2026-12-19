@@ -32,13 +32,13 @@ public class Main {
 
         InMemoryRestaurantRepository restaurantRepository = new InMemoryRestaurantRepository();
         RestaurantService restaurantService = new RestaurantService(restaurantRepository);
-        LOGGER.info(() -> "Open restaurants: " + restaurantService.find(true));
-        LOGGER.info(() -> "Closed restaurants: " + restaurantService.find(false));
+        System.out.println("Open restaurants: " + restaurantService.find(true));
+        System.out.println("Closed restaurants: " + restaurantService.find(false));
 
         InMemoryMenuItemRepository menuItemRepository = new InMemoryMenuItemRepository();
         MenuItemService menuItemService = new MenuItemService(menuItemRepository);
-        LOGGER.info(() -> "Available menu: " + menuItemService.fMenu(true, DEMO_MAX_PRICE));
-        LOGGER.info(() -> "Unavailable menu: " + menuItemService.fMenu(false, DEMO_MAX_PRICE));
+        System.out.println("Available menu: " + menuItemService.fMenu(true, DEMO_MAX_PRICE));
+        System.out.println("Unavailable menu: " + menuItemService.fMenu(false, DEMO_MAX_PRICE));
 
         List<OrderItem> orderItems = new ArrayList<>();
         OrderService orderService = new OrderService(new InMemoryOrderRepository());

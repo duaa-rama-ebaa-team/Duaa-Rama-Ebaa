@@ -32,19 +32,26 @@ public class OrderService {
     }
 
     public Order placeOrder(int id, List<OrderItem> items) {
-        if (items == null || items.isEmpty()) {
+        Order order = null;
+        if (items != null && !items.isEmpty()) {
+            for (OrderItem item : items) {
+                if (item != null && item.getMenuItem() != null) {
+                    if (item.getQuantity() > 0) {
+                        if (!item.getMenuItem().getIsAvailable()) {
+                            throw new IllegalArgumentException("Menu item is not available");
+                        }
+                    } else {
+                        throw new IllegalArgumentException("Quantity must be greater than zero");
+                    }
+                } else {
+                    throw new IllegalArgumentException("Invalid order item");
+                }
+            }
+            order = new Order(id, OrderStatus.PENDING, items);
+            orderRepository.add(order);
+        } else {
             throw new IllegalArgumentException("Order cannot be empty");
         }
-
-        for (OrderItem item : items) {
-            validateItem(item, "Invalid order item", "Quantity must be greater than zero");
-            if (!item.getMenuItem().getIsAvailable()) {
-                throw new IllegalArgumentException("Menu item is not available");
-            }
-        }
-
-        Order order = new Order(id, OrderStatus.PENDING, items);
-        orderRepository.add(order);
         return order;
     }
 
