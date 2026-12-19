@@ -1,9 +1,10 @@
+
 package edu.university.notification;
 
-import edu.university.domain.Status;
+import edu.university.domain.OrderStatus;
+
 
 public class DriverNotificationObserver extends AbstractOrderObserver {
-
     public DriverNotificationObserver(String recipient, NotificationChannel channel) {
         super(recipient, channel);
     }
@@ -14,9 +15,9 @@ public class DriverNotificationObserver extends AbstractOrderObserver {
             throw new IllegalArgumentException("Event cannot be null.");
         }
         if (event.getEventType() == NotificationEventType.STATUS_CHANGED) {
-            Status status = event.getNewStatus();
-            if (status == Status.Ready
-                    || status == Status.Cancelled) {
+            OrderStatus status = event.getNewStatus();
+            if (status == OrderStatus.READY_FOR_PICKUP
+                    || status == OrderStatus.CANCELLED) {
                 send("Driver order update " + event.getOrderId(),
                         "Order status changed to: " + status);
             }

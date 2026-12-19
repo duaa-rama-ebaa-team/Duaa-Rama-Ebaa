@@ -52,11 +52,11 @@ class OrderServiceTest {
         List<OrderItem> items = new ArrayList<>();
         items.add(new OrderItem(availableItem, 2));
 
-        Order order = orderService.PlaceOrder(10, items);
+        Order order = orderService.placeOrder(10, items);
 
         assertNotNull(order);
         assertEquals(10, order.getIdOrder());
-        assertEquals(Status.Pending, order.getStu());
+        assertEquals(OrderStatus.PENDING, order.getStu());
     }
 
     @Test
@@ -65,7 +65,7 @@ class OrderServiceTest {
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> orderService.PlaceOrder(11, items)
+                () -> orderService.placeOrder(11, items)
         );
     }
 
@@ -73,7 +73,7 @@ class OrderServiceTest {
     void testPlaceOrderWithNullItems() {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> orderService.PlaceOrder(12, null)
+                () -> orderService.placeOrder(12, null)
         );
     }
 
@@ -85,7 +85,7 @@ class OrderServiceTest {
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> orderService.PlaceOrder(13, items)
+                () -> orderService.placeOrder(13, items)
         );
     }
 
@@ -97,7 +97,7 @@ class OrderServiceTest {
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> orderService.PlaceOrder(14, items)
+                () -> orderService.placeOrder(14, items)
         );
     }
 
@@ -109,7 +109,7 @@ class OrderServiceTest {
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> orderService.PlaceOrder(15, items)
+                () -> orderService.placeOrder(15, items)
         );
     }
 
@@ -122,7 +122,7 @@ class OrderServiceTest {
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> orderService.PlaceOrder(16, items)
+                () -> orderService.placeOrder(16, items)
         );
     }
 
@@ -134,7 +134,7 @@ class OrderServiceTest {
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> orderService.PlaceOrder(17, items)
+                () -> orderService.placeOrder(17, items)
         );
     }
 

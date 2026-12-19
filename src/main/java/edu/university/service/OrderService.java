@@ -19,64 +19,41 @@ public class OrderService {
     }
 
     public double calculateTotal(List<OrderItem> items) {
-
         if (items == null) {
             throw new IllegalArgumentException("Items cannot be null");
         }
 
         double total = 0;
-
         for (OrderItem item : items) {
-
-            if (item == null || item.getMenuItem() == null) {
-                throw new IllegalArgumentException("Invalid order item");
-            }
-
-            if (item.getQuantity() <= 0) {
-                throw new IllegalArgumentException("Invalid quantity");
-            }
-
+            validateItem(item, "Invalid order item", "Invalid quantity");
             total += item.getTotal();
         }
-
         return total;
     }
 
-    public Order PlaceOrder(int id, List<OrderItem> items) {
-
+    public Order placeOrder(int id, List<OrderItem> items) {
         if (items == null || items.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Order cannot be empty"
-            );
+            throw new IllegalArgumentException("Order cannot be empty");
         }
 
         for (OrderItem item : items) {
-
-            if (item == null || item.getMenuItem() == null) {
-                throw new IllegalArgumentException(
-                        "Invalid order item"
-                );
-            }
-
-            if (item.getQuantity() <= 0) {
-                throw new IllegalArgumentException(
-                        "Quantity must be greater than zero"
-                );
-            }
-
+            validateItem(item, "Invalid order item", "Quantity must be greater than zero");
             if (!item.getMenuItem().getIsAvailable()) {
-                throw new IllegalArgumentException(
-                        "Menu item is not available"
-                );
+                throw new IllegalArgumentException("Menu item is not available");
             }
         }
 
-        Order order = new Order(id, Status.Pending, items);
-
+        Order order = new Order(id, OrderStatus.PENDING, items);
         orderRepository.add(order);
-
         return order;
     }
 
-
+    private static void validateItem(OrderItem item, String invalidItemMessage, String invalidQuantityMessage) {
+        if (item == null || item.getMenuItem() == null) {
+            throw new IllegalArgumentException(invalidItemMessage);
+        }
+        if (item.getQuantity() <= 0) {
+            throw new IllegalArgumentException(invalidQuantityMessage);
+        }
+    }
 }

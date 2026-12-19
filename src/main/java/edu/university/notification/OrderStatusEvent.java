@@ -1,19 +1,20 @@
+
 package edu.university.notification;
 
-import edu.university.domain.Status;
+import edu.university.domain.OrderStatus;
 
 import java.time.LocalDateTime;
 
-public final class OrderStatusEvent {
 
+public final class OrderStatusEvent {
     private final String orderId;
     private final NotificationEventType eventType;
-    private final Status newStatus;
+    private final OrderStatus newStatus;
     private final String driverName;
     private final LocalDateTime eventTime;
 
     private OrderStatusEvent(String orderId, NotificationEventType eventType,
-                             Status newStatus, String driverName) {
+                             OrderStatus newStatus, String driverName) {
         if (orderId == null || orderId.trim().isEmpty()) {
             throw new IllegalArgumentException("Order ID is required.");
         }
@@ -24,7 +25,7 @@ public final class OrderStatusEvent {
         this.eventTime = LocalDateTime.now();
     }
 
-    public static OrderStatusEvent statusChanged(String orderId, Status status) {
+    public static OrderStatusEvent statusChanged(String orderId, OrderStatus status) {
         if (status == null) {
             throw new IllegalArgumentException("Order status is required.");
         }
@@ -42,7 +43,7 @@ public final class OrderStatusEvent {
 
     public String getOrderId() { return orderId; }
     public NotificationEventType getEventType() { return eventType; }
-    public Status getNewStatus() { return newStatus; }
+    public OrderStatus getNewStatus() { return newStatus; }
     public String getDriverName() { return driverName; }
     public LocalDateTime getEventTime() { return eventTime; }
 }

@@ -5,30 +5,60 @@ import java.util.List;
 
 public class Order {
 
-    private int idOrder;
-    private Status status;
-    private List<OrderItem> items;
+    private final int idOrder;
+    private OrderStatus status;
+    private final List<OrderItem> items;
+    private final double fixedTotal;
     private Restaurant restaurant;
     private String deliveryAddress;
     private double deliveryDistanceKm;
     private String assignedDriver;
 
-    public Order(int idOrder, Status status, List<OrderItem> items) {
+    /** Order built from menu items; the total is calculated from the items. */
+    public Order(int idOrder, OrderStatus status, List<OrderItem> items) {
         this.idOrder = idOrder;
         this.items = new LinkedList<>(items);
         this.status = status;
+        this.fixedTotal = 0;
     }
 
-    public int getIdOrder() {
+    /** Order built with a ready-made total (used by Standard/Express/Scheduled orders). */
+    public Order(int idOrder, OrderStatus status, double total) {
+        this.idOrder = idOrder;
+        this.items = new LinkedList<>();
+        this.status = status;
+        this.fixedTotal = total;
+    }
+
+    public int getId() {
         return idOrder;
     }
 
-    public Status getStu() {
+    public int getIdOrder() {
+        return getId();
+    }
+
+    public OrderStatus getStatus() {
         return status;
     }
 
-    public void setStatus(Status status) {
+    public OrderStatus getStu() {
+        return getStatus();
+    }
+
+    public void setStatus(OrderStatus status) {
         this.status = status;
+    }
+
+    public double getTotal() {
+        if (items.isEmpty()) {
+            return fixedTotal;
+        }
+        double sum = 0;
+        for (OrderItem item : items) {
+            sum += item.getTotal();
+        }
+        return sum;
     }
 
     public List<OrderItem> getOrdercust() {

@@ -1,5 +1,8 @@
+
 package edu.university.notification;
-import edu.university.domain.Status;
+
+import edu.university.domain.OrderStatus;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -36,7 +39,7 @@ public class NotificationService {
         }
     }
 
-    public void publishStatusChange(String orderId, Status newStatus) {
+    public void publishStatusChange(String orderId, OrderStatus newStatus) {
         publish(orderId, OrderStatusEvent.statusChanged(orderId, newStatus));
     }
 
@@ -50,7 +53,7 @@ public class NotificationService {
         if (observers == null) {
             return;
         }
-
+       
         List<NotificationObserver> snapshot =
                 new ArrayList<NotificationObserver>(observers);
         for (NotificationObserver observer : snapshot) {

@@ -18,6 +18,8 @@ import edu.university.driver.MotorcycleDriver;
 
 
 public class DriverFileRepository {
+    private static final int FIELD_COUNT = 7;
+
     private final Path filePath;
 
     public DriverFileRepository(Path filePath) {
@@ -73,45 +75,48 @@ public class DriverFileRepository {
                     continue;
                 }
                 try {
-                    String[] parts = line.split("\\|", -1);
-                    if (parts.length != 7) {
-                        throw new IllegalArgumentException("Expected 7 fields.");
-                    }
-                    String id = decode(parts[1]);
-                    String name = decode(parts[2]);
-                    double latitude = Double.parseDouble(parts[3]);
-                    double longitude = Double.parseDouble(parts[4]);
-                    boolean available = Boolean.parseBoolean(parts[5]);
-                    double battery = Double.parseDouble(parts[6]);
-
-                    Driver driver;
-                    switch (parts[0]) {
-                        case "BICYCLE":
-                            driver = new BicycleDriver(id, name, latitude, longitude);
-                            break;
-                        case "MOTORCYCLE":
-                            driver = new MotorcycleDriver(id, name, latitude, longitude);
-                            break;
-                        case "CAR":
-                            driver = new CarDriver(id, name, latitude, longitude);
-                            break;
-                        case "ELECTRIC":
-                            driver = new ElectricVehicleDriver(
-                                    id, name, latitude, longitude, battery);
-                            break;
-                        default:
-                            throw new IllegalArgumentException("Unknown driver type.");
-                    }
-                    if (!available) {
-                        driver.assignToDelivery();
-                    }
-                    drivers.add(driver);
+                    drivers.add(parseDriver(line));
                 } catch (RuntimeException exception) {
                     throw new IOException("Invalid driver record at line " + lineNumber, exception);
                 }
             }
         }
         return drivers;
+    }
+
+    private Driver parseDriver(String line) {
+        String[] parts = line.split("\\|", -1);
+        if (parts.length != FIELD_COUNT) {
+            throw new IllegalArgumentException("Expected " + FIELD_COUNT + " fields.");
+        }
+        String id = decode(parts[1]);
+        String name = decode(parts[2]);
+        double latitude = Double.parseDouble(parts[3]);
+        double longitude = Double.parseDouble(parts[4]);
+        boolean available = Boolean.parseBoolean(parts[5]);
+        double battery = Double.parseDouble(parts[6]);
+
+        Driver driver = createDriver(parts[0], id, name, latitude, longitude, battery);
+        if (!available) {
+            driver.assignToDelivery();
+        }
+        return driver;
+    }
+
+    private Driver createDriver(String type, String id, String name,
+                                double latitude, double longitude, double battery) {
+        switch (type) {
+            case "BICYCLE":
+                return new BicycleDriver(id, name, latitude, longitude);
+            case "MOTORCYCLE":
+                return new MotorcycleDriver(id, name, latitude, longitude);
+            case "CAR":
+                return new CarDriver(id, name, latitude, longitude);
+            case "ELECTRIC":
+                return new ElectricVehicleDriver(id, name, latitude, longitude, battery);
+            default:
+                throw new IllegalArgumentException("Unknown driver type.");
+        }
     }
 
     private String driverType(Driver driver) {

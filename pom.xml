@@ -5,51 +5,46 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>edu.university</groupId>
-    <artifactId>smart-food-delivery-system</artifactId>
+    <artifactId>smart-food-delivery</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>smart-food-delivery-system</name>
-    <description>
-        Unified project: driver assignment / pricing / notifications (SmartFoodDeliverySystem),
-        users / restaurants / menu / orders services (smart-food-delivery)
-        and payment / delivery policy / order lifecycle (food-delivery-systemm).
-    </description>
+    <name>smart-food-delivery</name>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <junit.version>5.14.3</junit.version>
-        <mockito.version>5.23.0</mockito.version>
-        <javax.mail.version>1.6.2</javax.mail.version>
-
-        <maven-compiler-plugin.version>3.11.0</maven-compiler-plugin.version>
-        <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
-        <jacoco.version>0.8.14</jacoco.version>
-
-        <!-- Minimum bundle instruction coverage enforced by `mvn verify` -->
-        <coverage.minimum>0.80</coverage.minimum>
+        <!-- SonarQube / SonarCloud -->
+        <sonar.sourceEncoding>UTF-8</sonar.sourceEncoding>
+        <sonar.java.source>17</sonar.java.source>
+        <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
+        <sonar.coverage.exclusions>**/presentation/Main.java</sonar.coverage.exclusions>
+        <!-- Fill these in for your Sonar project (or pass them with -D on the command line):
+        <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+        <sonar.organization>YOUR_ORGANIZATION</sonar.organization>
+        <sonar.projectKey>YOUR_PROJECT_KEY</sonar.projectKey>
+        -->
     </properties>
 
     <dependencies>
-        <!-- runtime: used by SmtpEmailNotificationChannel -->
-        <dependency>
-            <groupId>com.sun.mail</groupId>
-            <artifactId>javax.mail</artifactId>
-            <version>${javax.mail.version}</version>
-        </dependency>
-
-        <!-- test -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
+            <version>5.14.3</version>
             <scope>test</scope>
         </dependency>
+
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
-            <version>${mockito.version}</version>
+            <version>5.23.0</version>
             <scope>test</scope>
+        </dependency>
+
+        <!-- used by SmtpEmailNotificationChannel -->
+        <dependency>
+            <groupId>com.sun.mail</groupId>
+            <artifactId>javax.mail</artifactId>
+            <version>1.6.2</version>
         </dependency>
     </dependencies>
 
@@ -58,22 +53,22 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>${maven-compiler-plugin.version}</version>
+                <version>3.11.0</version>
             </plugin>
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>${maven-surefire-plugin.version}</version>
+                <version>3.5.2</version>
             </plugin>
 
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>${jacoco.version}</version>
+                <version>0.8.14</version>
+
                 <executions>
                     <execution>
-                        <id>prepare-agent</id>
                         <goals>
                             <goal>prepare-agent</goal>
                         </goals>
@@ -109,7 +104,7 @@
                                         <limit>
                                             <counter>INSTRUCTION</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>${coverage.minimum}</minimum>
+                                            <minimum>0.80</minimum>
                                         </limit>
                                     </limits>
                                 </rule>
