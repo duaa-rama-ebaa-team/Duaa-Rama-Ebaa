@@ -18,7 +18,7 @@ public class Main {
 
     private static final Logger LOGGER = Logger.getLogger(Main.class.getName());
     private static final String DEMO_USERNAME = "yasmen";
-    private static final String DEMO_PASSWORD = "01589Eb@u";
+    private static final String DEMO_SECRET = "01589Eb@u";
     private static final int DEMO_MAX_PRICE = 100;
     private static final int DEMO_QUANTITY = 2;
 
@@ -28,7 +28,7 @@ public class Main {
     public static void main(String[] args) {
         InMemoryUserRepository userRepository = new InMemoryUserRepository();
         AuthService authService = new AuthService(userRepository);
-        LOGGER.info(() -> "Login result: " + authService.login(DEMO_USERNAME, DEMO_PASSWORD));
+        LOGGER.info(() -> "Login result: " + authService.login(DEMO_USERNAME, DEMO_SECRET));
 
         InMemoryRestaurantRepository restaurantRepository = new InMemoryRestaurantRepository();
         RestaurantService restaurantService = new RestaurantService(restaurantRepository);
