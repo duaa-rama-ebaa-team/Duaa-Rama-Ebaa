@@ -28,6 +28,6 @@ jobs:
         run: >
           mvn -B verify
           org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
-          -Dsonar.projectKey=ebaa-team_Duaa-Rama-Ebaa
-          -Dsonar.organization=ebaa-team
+          -Dsonar.projectKey=duaa-rama-ebaa-team_Duaa-Rama-Ebaa
+          -Dsonar.organization=duaa-rama-ebaa-team
           -Dsonar.host.url=https://sonarcloud.io
